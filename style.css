@@ -1,11 +1,23 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap");
+
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  --paper: #eceaf5;
+  --ink: #17177a;
+  --muted: #55558a;
+  --accent: #ff5a8a;
+  --accent-ink: #17177a;
+
+  --font-display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --font-body: Literata, Georgia, "Times New Roman", serif;
+
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
   font-weight: 400;
 
   color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color: var(--ink);
+  background-color: var(--paper);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -14,84 +26,131 @@
   -webkit-text-size-adjust: 100%;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #10104a;
+    --ink: #ecebff;
+    --muted: #a3a3d6;
+    --accent: #ff7aa5;
+    --accent-ink: #10104a;
+  }
 }
-a:hover {
-  color: #535bf2;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
   min-height: 100vh;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+/* Links */
+a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.18em;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-thickness 150ms;
+}
+a:hover {
+  text-decoration-thickness: 0.4em;
+}
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
+/* Layout: left-aligned column, vertically centred */
 #app {
-  max-width: 1280px;
+  max-width: 44rem;
+  min-height: 100vh;
   margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  padding: clamp(1.5rem, 6vw, 4rem) clamp(1.25rem, 5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* The one loud element: a misregistered two-colour print headline */
+h1 {
+  margin: 0 0 0.6em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.75rem, 11vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  text-shadow: 0.045em 0.045em 0 var(--accent);
 }
 
 .logo {
-  height: 6em;
-  padding: 1.5em;
+  height: 3.5em;
+  padding: 0.25em 1.25em 0.25em 0;
   will-change: filter;
-  transition: filter 300ms;
+  transition: filter 200ms;
 }
 .logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+  filter: drop-shadow(0.12em 0.12em 0 var(--accent));
 }
 .logo.vanilla:hover {
-  filter: drop-shadow(0 0 2em #f7df1eaa);
+  filter: drop-shadow(0.12em 0.12em 0 #f7df1e);
 }
 
+/* Content block: a ruled column, not a floating card */
 .card {
-  padding: 2em;
+  margin: 0 0 1.5rem;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  border-left: 0.3rem solid var(--ink);
+  max-width: 34rem;
 }
 
 .read-the-docs {
-  color: #888;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95em;
 }
 
+/* Buttons: pill, solid ink; press responds to the click */
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.55em 1.4em;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--paper);
+  background-color: var(--ink);
   cursor: pointer;
-  transition: border-color 0.25s;
+  transition:
+    background-color 150ms,
+    color 150ms,
+    transform 80ms;
 }
 button:hover {
-  border-color: #646cff;
+  color: var(--accent-ink);
+  background-color: var(--accent);
 }
-button:focus,
+button:active {
+  transform: translateY(2px);
+}
 button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }
