@@ -324,6 +324,18 @@ img {
   font-size: 18px;
 }
 
+.product-card__terminal {
+  color: #ffb36b;
+}
+
+.product-card__position {
+  color: #ff2b2b;
+}
+
+.product-card__useeffect {
+  color: #84c225;
+}
+
 .product-card__meta {
   display: grid;
   grid-template-columns: 1fr 1fr auto;
