@@ -229,6 +229,12 @@ img {
   line-height: 1.12;
 }
 
+.promo__subtitle {
+  margin: -8px 0 14px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
 .promo--beige h3 span {
   color: var(--red);
 }
