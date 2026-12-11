@@ -95,19 +95,22 @@
     <section class="order" id="order">
       <img class="order__banner" src="./assets/iteration-2/pictures/form-banner.png" alt="">
       <form class="order-form">
-        <h2>Siparişini Oluştur</h2>
-        <label for="name">İsmin</label>
+        <h2>Sipariş verin:</h2>
+        <label for="name">İsim</label>
         <input id="name" name="name" type="text" placeholder="Adınız Soyadınız">
         <fieldset>
           <legend>Pizza boyutu seç</legend>
+          <label><input type="radio" name="size"> Çocuk Menü</label>
           <label><input type="radio" name="size"> Küçük</label>
           <label><input type="radio" name="size"> Orta</label>
           <label><input type="radio" name="size"> Büyük</label>
+          <label><input type="radio" name="size"> Jumbo</label>
         </fieldset>
         <label for="dough">Hamur seç</label>
         <select id="dough" name="dough">
           <option>İnce hamur</option>
           <option>Kalın hamur</option>
+          <option>Peynir dolgulu</option>
         </select>
         <fieldset>
           <legend>Ek malzemeler</legend>
@@ -115,6 +118,14 @@
           <label><input type="checkbox" name="toppings"> Mantar</label>
           <label><input type="checkbox" name="toppings"> Zeytin</label>
           <label><input type="checkbox" name="toppings"> Peynir</label>
+          <label><input type="checkbox" name="toppings"> BBQ Tavuk</label>
+          <label><input type="checkbox" name="toppings"> Mısır</label>
+          <label><input type="checkbox" name="toppings"> Yeşil Zeytin</label>
+          <label><input type="checkbox" name="toppings"> Sardalya</label>
+          <label><input type="checkbox" name="toppings"> Kavurma</label>
+          <label><input type="checkbox" name="toppings"> Acı Biber</label>
+          <label><input type="checkbox" name="toppings"> Ananas</label>
+          <label><input type="checkbox" name="toppings"> Fesleğen</label>
         </fieldset>
         <button class="button button--yellow" type="button">Sipariş Ver</button>
       </form>
