@@ -255,12 +255,21 @@ img {
   color: var(--red);
 }
 
-.promo--dark img,
-.promo--beige img {
+.promo--dark img {
   position: absolute;
   right: 0;
   bottom: 0;
   width: 48%;
+}
+
+.promo--beige img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+  pointer-events: none;
 }
 
 .menu {
