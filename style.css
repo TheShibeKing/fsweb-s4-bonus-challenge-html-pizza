@@ -337,6 +337,11 @@ img {
   height: 22px;
 }
 
+.menu-tabs__marker {
+  margin-left: 2px;
+  font-size: 11px;
+}
+
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
