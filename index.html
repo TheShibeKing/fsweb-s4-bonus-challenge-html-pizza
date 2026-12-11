@@ -24,12 +24,12 @@
 
   <nav class="category-nav" aria-label="Ürün kategorileri">
     <div class="category-nav__inner">
-      <a href="#menu"><img src="./assets/iteration-2/icons/1.svg" alt="">Ramen</a>
-      <a href="#menu"><img src="./assets/iteration-2/icons/2.svg" alt="">Pizza</a>
-      <a href="#menu"><img src="./assets/iteration-2/icons/3.svg" alt="">Burger</a>
-      <a href="#menu"><img src="./assets/iteration-2/icons/4.svg" alt="">Patates</a>
-      <a href="#menu"><img src="./assets/iteration-2/icons/5.svg" alt="">Taco'lar</a>
-      <a href="#menu"><img src="./assets/iteration-2/icons/6.svg" alt="">Soft drinks</a>
+      <a href="#menu" data-category="ramen"><img src="./assets/iteration-2/icons/1.svg" alt="">Ramen</a>
+      <a href="#menu" data-category="pizza"><img src="./assets/iteration-2/icons/2.svg" alt="">Pizza</a>
+      <a href="#menu" data-category="burger"><img src="./assets/iteration-2/icons/3.svg" alt="">Burger</a>
+      <a href="#menu" data-category="patates"><img src="./assets/iteration-2/icons/4.svg" alt="">Patates</a>
+      <a href="#menu" data-category="taco"><img src="./assets/iteration-2/icons/5.svg" alt="">Taco'lar</a>
+      <a href="#menu" data-category="soft-drinks"><img src="./assets/iteration-2/icons/6.svg" alt="">Soft drinks</a>
     </div>
   </nav>
 
@@ -66,12 +66,12 @@
       <p class="section-eyebrow">en çok paketlenen menüler</p>
       <h2>Acıktıran Kodlara Doyuran Lezzetler</h2>
       <div class="menu-tabs" aria-label="Menü filtreleri">
-        <button type="button"><img src="./assets/iteration-2/icons/1.svg" alt="">Ramen</button>
-        <button class="active" type="button"><img src="./assets/iteration-2/icons/2.svg" alt="">Pizza</button>
-        <button type="button"><img src="./assets/iteration-2/icons/3.svg" alt="">Burger</button>
-        <button type="button"><img src="./assets/iteration-2/icons/4.svg" alt="">Patates</button>
-        <button type="button"><img src="./assets/iteration-2/icons/5.svg" alt="">Taco'lar</button>
-        <button type="button"><img src="./assets/iteration-2/icons/6.svg" alt="">Soft drinks</button>
+        <button type="button" data-category="ramen"><img src="./assets/iteration-2/icons/1.svg" alt="">Ramen</button>
+        <button type="button" data-category="pizza"><img src="./assets/iteration-2/icons/2.svg" alt="">Pizza</button>
+        <button type="button" data-category="burger"><img src="./assets/iteration-2/icons/3.svg" alt="">Burger</button>
+        <button type="button" data-category="patates"><img src="./assets/iteration-2/icons/4.svg" alt="">Patates</button>
+        <button type="button" data-category="taco"><img src="./assets/iteration-2/icons/5.svg" alt="">Taco'lar</button>
+        <button type="button" data-category="soft-drinks"><img src="./assets/iteration-2/icons/6.svg" alt="">Soft drinks</button>
       </div>
       <div class="menu-grid">
         <article class="product-card">
@@ -163,5 +163,31 @@
       </div>
     </div>
   </footer>
+    <script>
+      const categoryLinks = document.querySelectorAll(".category-nav__inner [data-category]");
+      const menuButtons = document.querySelectorAll(".menu-tabs [data-category]");
+
+      function activateCategory(category) {
+        categoryLinks.forEach((link) => {
+          const isActive = link.dataset.category === category;
+          link.classList.toggle("active", isActive);
+          link.setAttribute("aria-pressed", String(isActive));
+        });
+
+        menuButtons.forEach((button) => {
+          const isActive = button.dataset.category === category;
+          button.classList.toggle("active", isActive);
+          button.setAttribute("aria-pressed", String(isActive));
+        });
+      }
+
+      categoryLinks.forEach((link) => {
+        link.addEventListener("click", () => activateCategory(link.dataset.category));
+      });
+
+      menuButtons.forEach((button) => {
+        button.addEventListener("click", () => activateCategory(button.dataset.category));
+      });
+    </script>
 </body>
 </html>
