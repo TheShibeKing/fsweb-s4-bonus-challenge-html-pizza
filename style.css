@@ -381,10 +381,16 @@ img {
 }
 
 .product-card__meta {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   color: var(--light-gray);
   font-size: 14px;
+}
+
+.product-card__rating > span {
+  color: var(--yellow);
+  font-size: 12px;
 }
 
 .product-card__meta strong {
